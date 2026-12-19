@@ -370,3 +370,7 @@ gcloud compute disks list
 gcloud container clusters list
 ```
 
+
+## Despliegue
+
+Fork de práctica (ICAI MLOps): despliegue de gemma-1.1-2b-it con KServe en GKE Autopilot (CPU, backend huggingface).
