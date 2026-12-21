@@ -8,7 +8,7 @@
 # License
 
 This project is licensed under the MIT License. See the [MIT License](https://opensource.org/licenses/MIT).
-
+hola
 
 # Deploying Gemma 2 on GKE Autopilot with KServe and vLLM
 
@@ -63,12 +63,12 @@ The deployment flow is:
 
 ## Repository layout
 
-| Path | Purpose |
-|---|---|
-| [`k8s/InferenceService.yaml`](k8s/InferenceService.yaml) | Defines the Hugging Face model server and CPU requirements. |
-| [`k8s/InferenceServiceVLLM.yaml`](k8s/InferenceService.yaml) | Defines the Hugging Face model server and GPU requirements. |
+| Path                                                           | Purpose                                                                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`k8s/InferenceService.yaml`](k8s/InferenceService.yaml)       | Defines the Hugging Face model server and CPU requirements.                                            |
+| [`k8s/InferenceServiceVLLM.yaml`](k8s/InferenceService.yaml)   | Defines the Hugging Face model server and GPU requirements.                                            |
 | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Authenticates to GCP and deploys the namespace, secret, and `InferenceService` from the `main` branch. |
-| [`README.md`](README.md) | Project documentation and operational guide. |
+| [`README.md`](README.md)                                       | Project documentation and operational guide.                                                           |
 
 ## Infrastructure components
 
@@ -179,12 +179,12 @@ Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/dep
 
 Configure these GitHub Actions repository secrets:
 
-| Secret | Description |
-|---|---|
-| `GCP_SA_KEY` | JSON credentials for a Google Cloud service account with permission to access the GKE cluster. |
-| `GKE_CLUSTER` | GKE cluster name. |
-| `GKE_REGION` | GKE cluster region. |
-| `HF_TOKEN` | Hugging Face access token used to download the model. |
+| Secret        | Description                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------- |
+| `GCP_SA_KEY`  | JSON credentials for a Google Cloud service account with permission to access the GKE cluster. |
+| `GKE_CLUSTER` | GKE cluster name.                                                                              |
+| `GKE_REGION`  | GKE cluster region.                                                                            |
+| `HF_TOKEN`    | Hugging Face access token used to download the model.                                          |
 
 For stronger security, prefer Workload Identity Federation or another short-lived credential mechanism instead of storing a long-lived JSON key. The deployed Kubernetes token should be handled as sensitive configuration and not committed to Git.
 
@@ -369,4 +369,3 @@ gcloud compute addresses list
 gcloud compute disks list
 gcloud container clusters list
 ```
-
